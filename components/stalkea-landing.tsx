@@ -30,25 +30,25 @@ export default function StalkeaLanding({ onBack, username, profileImage, profile
       username: "o__prozind34",
       image: "/images/testimonial-1.jpeg",
       time: "1d",
-      text: "Na versão completa testei com @ do boy e vi um monte de coisa. Localização, fotos escondidas, até conversas apagadas. Foi exatamente como mostrou.",
+      text: "In the full version I tested with my bf's @ and saw a lot of stuff. Location, hidden photos, even deleted conversations. It was exactly as shown.",
     },
     {
       username: "maria_silva22",
       image: "/images/testimonial-2.jpeg",
       time: "2d",
-      text: "Gente, eu não acreditava que funcionava até testar. Descobri onde meu ex tava indo todo dia e com quem ele tava conversando. Valeu cada centavo!",
+      text: "Guys, I didn't believe it worked until I tried it. Found out where my ex was going every day and who he was talking to. Worth every penny!",
     },
     {
       username: "carlos_mendes",
       image: "/images/testimonial-3.jpeg",
       time: "3h",
-      text: "Achei que era golpe mas resolvi arriscar. Consegui ver até os stories de melhores amigos de uma pessoa. A ferramenta é real e funciona muito bem.",
+      text: "Thought it was a scam but decided to risk it. Could even see someone's close friends stories. The tool is real and works very well.",
     },
     {
       username: "ana_beatriz_",
       image: "/images/testimonial-4.jpeg",
       time: "5h",
-      text: "Usei pra descobrir se meu namorado tava sendo honesto comigo. Vi todas as conversas do direct dele. Recomendo demais pra quem tem desconfiança.",
+      text: "Used it to find out if my boyfriend was being honest with me. Saw all his DM conversations. Highly recommend for anyone who has suspicions.",
     },
   ]
 
@@ -89,7 +89,7 @@ export default function StalkeaLanding({ onBack, username, profileImage, profile
   const displayFollowing = profileData?.followingCount || 0
 
   const formatNumber = (num: number) => {
-    return num.toLocaleString("pt-BR")
+    return num.toLocaleString("en-US")
   }
 
   const bioLines = displayBio.split("\n").filter((line) => line.trim())
@@ -104,11 +104,11 @@ export default function StalkeaLanding({ onBack, username, profileImage, profile
   ]
 
   const features = [
-    `Todas as mensagens do direct de ${displayName.split(" ")[0]}`,
-    "Todas as fotos sem censura (incluindo apagadas)",
-    "Localização em tempo real e locais que esteve",
-    `Alerta sempre que ${displayName.split(" ")[0]} interagir com alguém`,
-    "2 bônus surpresa avaliados em $120.00",
+    `All DM messages from ${displayName.split(" ")[0]}`,
+    "All uncensored photos (including deleted ones)",
+    "Real-time location and places visited",
+    `Alert whenever ${displayName.split(" ")[0]} interacts with someone`,
+    "2 surprise bonuses valued at $120.00",
   ]
 
   return (
@@ -127,11 +127,11 @@ export default function StalkeaLanding({ onBack, username, profileImage, profile
           INSTACHECK<span className="text-purple-500">.AI</span>
         </h1>
         <p className="text-xl font-bold mb-1">
-          A maior ferramenta de <span className="text-purple-500">Stalker</span> de 2026
+          The biggest <span className="text-purple-500">Stalker</span> tool of 2026
         </p>
       </div>
 
-      {/* Profile Card - Usando actualProfilePic e proxy de imagem */}
+      {/* Profile Card */}
       <div className="mx-4 mb-6 bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-6 border border-gray-700">
         <div className="flex items-center gap-4 mb-4">
           <div className="w-16 h-16 rounded-full overflow-hidden border-4 border-green-500">
@@ -161,11 +161,11 @@ export default function StalkeaLanding({ onBack, username, profileImage, profile
           </div>
           <div className="text-center">
             <p className="font-bold text-xl">{formatNumber(displayFollowers)}</p>
-            <p className="text-gray-400 text-xs">seguidores</p>
+            <p className="text-gray-400 text-xs">followers</p>
           </div>
           <div className="text-center">
             <p className="font-bold text-xl">{formatNumber(displayFollowing)}</p>
-            <p className="text-gray-400 text-xs">seguindo</p>
+            <p className="text-gray-400 text-xs">following</p>
           </div>
         </div>
 
@@ -173,28 +173,27 @@ export default function StalkeaLanding({ onBack, username, profileImage, profile
           {bioLines.length > 0 ? (
             bioLines.map((line, index) => <p key={index}>{line}</p>)
           ) : (
-            <p className="text-gray-500 italic">Sem biografia</p>
+            <p className="text-gray-500 italic">No bio</p>
           )}
         </div>
 
         <div className="mt-6 bg-gradient-to-r from-purple-600 to-purple-700 rounded-xl p-4 text-center">
-          <p className="font-bold text-base mb-1">Espionagem 100% finalizada!</p>
-          <p className="text-sm text-purple-100">Adquira seu acesso VIP e tenha acesso imediatamente a:</p>
+          <p className="font-bold text-base mb-1">Spying 100% complete!</p>
+          <p className="text-sm text-purple-100">Get your VIP access and immediately have access to:</p>
         </div>
       </div>
 
-      {/* Location Section - Usando actualProfilePic */}
       <div className="mx-4 mb-6">
         <div className="flex items-center gap-3 mb-3">
           <MapPin className="w-6 h-6 text-purple-500" />
-          <h2 className="text-xl font-bold">Localização em tempo real</h2>
+          <h2 className="text-xl font-bold">Real-time location</h2>
         </div>
         <p className="text-gray-400 text-sm mb-4">
-          Veja onde {displayName.split(" ")[0]} está agora, e os últimos locais por onde passou.
+          See where {displayName.split(" ")[0]} is now, and the last places they've been.
         </p>
         <div className="bg-gray-900 rounded-xl overflow-hidden border border-gray-800">
           <div className="h-48 bg-gray-800 relative">
-            <img src="/images/unnamed.png" alt="Mapa" className="w-full h-full object-cover" />
+            <img src="/images/unnamed.png" alt="Map" className="w-full h-full object-cover" />
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="w-16 h-16 rounded-full border-4 border-green-500 overflow-hidden">
                 <img
@@ -213,23 +212,22 @@ export default function StalkeaLanding({ onBack, username, profileImage, profile
             </div>
           </div>
           <div className="p-4">
-            <p className="font-semibold mb-1">Localização Atual</p>
+            <p className="font-semibold mb-1">Current Location</p>
             <p className="text-gray-400 text-sm">@{displayUsername}</p>
             <button className="mt-3 w-full bg-gray-800 hover:bg-gray-700 text-white py-2 rounded-lg text-sm transition-colors">
-              Ver
+              View
             </button>
           </div>
         </div>
       </div>
 
-      {/* Hidden Stories/Posts Section */}
       <div className="mx-4 mb-6">
         <div className="flex items-center gap-3 mb-3">
           <Eye className="w-6 h-6 text-purple-500" />
-          <h2 className="text-xl font-bold">Stories e posts ocultos</h2>
+          <h2 className="text-xl font-bold">Hidden stories and posts</h2>
         </div>
         <p className="text-gray-400 text-sm mb-4">
-          Veja stories de "Melhores Amigos" e posts que {displayName.split(" ")[0]} ocultou de você.
+          See "Close Friends" stories and posts that {displayName.split(" ")[0]} hid from you.
         </p>
         <div className="grid grid-cols-2 gap-3">
           {lockedImages.map((image, i) => (
@@ -246,21 +244,20 @@ export default function StalkeaLanding({ onBack, username, profileImage, profile
                 <Lock className="w-8 h-8 text-white/80" />
               </div>
               <div className="absolute bottom-0 left-0 right-0 p-2 bg-gradient-to-t from-black/80 to-transparent">
-                <p className="text-xs text-white font-semibold">Conteúdo restrito</p>
+                <p className="text-xs text-white font-semibold">Restricted content</p>
               </div>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Direct Messages Section - Usando actualProfilePic */}
       <div className="mx-4 mb-6">
         <div className="flex items-center gap-3 mb-3">
           <MessageCircle className="w-6 h-6 text-purple-500" />
-          <h2 className="text-xl font-bold">Mensagens do Direct</h2>
+          <h2 className="text-xl font-bold">Direct Messages</h2>
         </div>
         <p className="text-gray-400 text-sm mb-4">
-          Veja literalmente todas as mensagens de {displayName.split(" ")[0]}, incluindo mensagens temporárias
+          See literally all of {displayName.split(" ")[0]}'s messages, including temporary messages
         </p>
         <div className="bg-gray-900 rounded-xl p-4 border border-gray-800">
           <div className="flex items-center gap-3 mb-3">
@@ -287,17 +284,16 @@ export default function StalkeaLanding({ onBack, username, profileImage, profile
             </div>
           </div>
           <div className="bg-gray-800 rounded-xl p-3 mb-3">
-            <p className="text-sm">E aí, bora ver tudo do instagram de {displayName.split(" ")[0]}?</p>
+            <p className="text-sm">Hey, wanna see everything from {displayName.split(" ")[0]}'s Instagram?</p>
           </div>
           <div className="bg-purple-600/20 rounded-xl p-3 border border-purple-600/50">
-            <p className="text-xs text-purple-300">🔒 Mais 147 mensagens bloqueadas</p>
+            <p className="text-xs text-purple-300">🔒 147 more messages locked</p>
           </div>
         </div>
       </div>
 
-      {/* Testimonials */}
       <div className="mx-4 mb-6">
-        <h2 className="text-xl font-bold mb-4">Veja o que falam as pessoas que usam o Instacheck.ai</h2>
+        <h2 className="text-xl font-bold mb-4">See what people who use Instacheck.ai say</h2>
         <div className="bg-gray-900 rounded-xl p-5 border border-gray-800 transition-all duration-500">
           <div className="flex items-center gap-3 mb-3">
             <div className="w-10 h-10 rounded-full overflow-hidden">
@@ -326,31 +322,30 @@ export default function StalkeaLanding({ onBack, username, profileImage, profile
         </div>
       </div>
 
-      {/* Pricing Section */}
       <div className="mx-4 mb-6 bg-gradient-to-br from-gray-900 to-black rounded-2xl p-6 border border-purple-600">
         <div className="text-center mb-6">
           <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center">
             <Eye className="w-6 h-6 text-white" />
           </div>
           <h3 className="text-xl font-bold mb-2">
-            Com o <span className="text-purple-500">Instacheck.ai</span> você vai ter
+            With <span className="text-purple-500">Instacheck.ai</span> you will have
           </h3>
-          <p className="text-base mb-1">acesso completo ao instagram de {displayName.split(" ")[0]} por apenas:</p>
+          <p className="text-base mb-1">full access to {displayName.split(" ")[0]}'s Instagram for only:</p>
         </div>
 
         <div className="text-center mb-6">
-          <p className="text-gray-400 line-through text-sm">De: $279.90</p>
+          <p className="text-gray-400 line-through text-sm">From: $279.90</p>
           <p className="text-5xl font-bold text-purple-500 mb-2">
             $37<span className="text-2xl">.00</span>
           </p>
           <div className="flex items-center justify-center gap-4 text-xs text-gray-300">
             <div className="flex items-center gap-1">
               <Lock className="w-3 h-3" />
-              <span>Pagamento seguro</span>
+              <span>Secure payment</span>
             </div>
             <div className="flex items-center gap-1">
               <Shield className="w-3 h-3" />
-              <span>30 dias de garantia</span>
+              <span>30-day guarantee</span>
             </div>
           </div>
         </div>
@@ -366,39 +361,38 @@ export default function StalkeaLanding({ onBack, username, profileImage, profile
 
         <a href="https://pay.mycheckoutt.com/01997889-d90f-7176-b1ad-330b2aadd114?ref=" className="block w-full h-full">
           <button className="w-full bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white font-bold py-4 rounded-xl text-base transition-colors shadow-lg">
-            Adquirir Acesso VIP Agora
+            Get VIP Access Now
           </button>
         </a>
       </div>
 
-      {/* FAQ Section */}
       <div className="mx-4 mb-6">
-        <h2 className="text-xl font-bold mb-4">Perguntas Frequentes</h2>
+        <h2 className="text-xl font-bold mb-4">Frequently Asked Questions</h2>
         <div className="space-y-3">
           {[
             {
-              question: "A ferramenta realmente funciona?",
-              answer: "Sim! Nossa ferramenta utiliza tecnologia avançada para fornecer informações em tempo real.",
+              question: "Does the tool really work?",
+              answer: "Yes! Our tool uses advanced technology to provide real-time information.",
             },
             {
-              question: "A pessoa vai saber que eu stalkeei o perfil dela?",
-              answer: "Não! Todo o processo é 100% anônimo e discreto.",
+              question: "Will the person know I stalked their profile?",
+              answer: "No! The entire process is 100% anonymous and discreet.",
             },
             {
-              question: "Funciona em perfis privados?",
-              answer: "Sim, funciona tanto em perfis públicos quanto privados.",
+              question: "Does it work on private profiles?",
+              answer: "Yes, it works on both public and private profiles.",
             },
             {
-              question: "Preciso instalar alguma coisa?",
-              answer: "Não! Tudo funciona online, direto do seu navegador.",
+              question: "Do I need to install anything?",
+              answer: "No! Everything works online, directly from your browser.",
             },
             {
-              question: "Como funciona a garantia?",
-              answer: "Oferecemos 30 dias de garantia total. Se não gostar, devolvemos 100% do seu dinheiro.",
+              question: "How does the guarantee work?",
+              answer: "We offer a 30-day full guarantee. If you don't like it, we refund 100% of your money.",
             },
             {
-              question: "Quanto tempo tenho acesso?",
-              answer: "O acesso VIP é vitalício! Pague uma vez e use para sempre.",
+              question: "How long do I have access?",
+              answer: "VIP access is lifetime! Pay once and use forever.",
             },
           ].map((faq, index) => (
             <div key={index} className="bg-gray-900 rounded-xl border border-gray-800 overflow-hidden">
@@ -423,50 +417,44 @@ export default function StalkeaLanding({ onBack, username, profileImage, profile
         </div>
       </div>
 
-      {/* Guarantee Section */}
       <div className="mx-4 mb-6 bg-gradient-to-br from-green-900/20 to-green-800/20 rounded-xl p-5 border border-green-600">
         <div className="flex items-center gap-3 mb-3">
           <Shield className="w-8 h-8 text-green-500" />
-          <h3 className="text-lg font-bold text-green-500">Garantia de 30 Dias</h3>
+          <h3 className="text-lg font-bold text-green-500">30-Day Guarantee</h3>
         </div>
         <p className="text-sm text-gray-300">
-          Teste sem risco! Se não gostar ou por algum motivo não se adaptar, devolvemos 100% do seu dinheiro.
+          Test risk-free! If you don't like it or for any reason don't adapt, we refund 100% of your money.
         </p>
       </div>
 
-      {/* Warning Section */}
       <div className="mx-4 mb-6 bg-red-900/20 rounded-xl p-4 border border-red-600">
         <div className="flex items-start gap-3">
           <div className="w-6 h-6 rounded-full bg-red-600 flex items-center justify-center flex-shrink-0 mt-0.5">
             <span className="text-white text-sm">!</span>
           </div>
           <p className="text-sm text-gray-300">
-            As informações acessadas são <span className="font-bold text-white">extremamente sensíveis</span>. Use com
-            responsabilidade.
+            The information accessed is <span className="font-bold text-white">extremely sensitive</span>. Use
+            responsibly.
           </p>
         </div>
       </div>
 
-      {/* Bottom Warning */}
       <div className="bg-gray-900 p-4 text-center border-t border-gray-800">
-        <p className="text-sm font-bold mb-1">Finalize sua compra agora!</p>
-        <p className="text-xs text-gray-400">
-          Não saia ou recarregue essa página, a espionagem não pode ser realizada novamente.
-        </p>
+        <p className="text-sm font-bold mb-1">Complete your purchase now!</p>
+        <p className="text-xs text-gray-400">Do not leave or reload this page, the spying cannot be performed again.</p>
       </div>
 
-      {/* Fixed Bottom CTA */}
       <div className="fixed bottom-0 left-0 right-0 z-50 max-w-[480px] mx-auto bg-gradient-to-r from-purple-600 to-purple-700 px-4 py-3 shadow-2xl">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-white font-bold text-sm">Acesso VIP por apenas $37.00</p>
-            <p className="text-purple-200 text-xs">Liberado em até {formatTime(timeRemaining)}</p>
+            <p className="text-white font-bold text-sm">VIP Access for only $37.00</p>
+            <p className="text-purple-200 text-xs">Available for {formatTime(timeRemaining)}</p>
           </div>
           <a
             href="https://pay.mycheckoutt.com/01997889-d90f-7176-b1ad-330b2aadd114?ref="
-            className="bg-white text-purple-700 font-bold px-6 py-2.5 rounded-full text-sm hover:bg-purple-50 transition-colors shadow-lg"
+            className="bg-white text-purple-700 font-bold px-6 py-2.5 rounded-full text-xs whitespace-nowrap hover:bg-purple-50 transition-colors shadow-lg"
           >
-            Adquirir
+            Get Access
           </a>
         </div>
       </div>

@@ -15,8 +15,8 @@ import {
   CheckCircle2,
 } from "lucide-react"
 import { useState, useEffect } from "react"
-import InstagramMessages from "./instagram-messages" // Importing the InstagramMessages component
-import StalkeaLanding from "./stalkea-landing" // Adicionando import do StalkeaLanding
+import InstagramMessages from "./instagram-messages"
+import StalkeaLanding from "./stalkea-landing"
 
 interface Post {
   id: string
@@ -38,9 +38,9 @@ export function InstagramFeed({ profileData, username }: InstagramFeedProps) {
   const [timeRemaining, setTimeRemaining] = useState(590)
   const [showNotification, setShowNotification] = useState(false)
   const [showBlockedModal, setShowBlockedModal] = useState(false)
-  const [showMessages, setShowMessages] = useState(false) // Adicionando estado para controlar exibição da tela de mensagens
-  const [showVipPage, setShowVipPage] = useState(false) // Adicionando estado para controlar exibição da página VIP
-  const [hasReachedEnd, setHasReachedEnd] = useState(false) // Adicionando estado para detectar fim dos posts
+  const [showMessages, setShowMessages] = useState(false)
+  const [showVipPage, setShowVipPage] = useState(false)
+  const [hasReachedEnd, setHasReachedEnd] = useState(false)
 
   useEffect(() => {
     const notificationTimer = setTimeout(() => {
@@ -57,7 +57,6 @@ export function InstagramFeed({ profileData, username }: InstagramFeedProps) {
       const scrollTop = document.documentElement.scrollTop
       const clientHeight = document.documentElement.clientHeight
 
-      // Quando o usuário rolar até 80% da página, mostrar a mensagem
       if (scrollTop + clientHeight >= scrollHeight * 0.8) {
         setHasReachedEnd(true)
       }
@@ -90,8 +89,8 @@ export function InstagramFeed({ profileData, username }: InstagramFeedProps) {
         comments: node.edge_media_to_comment?.count || Math.floor(Math.random() * 20) + 1,
         caption: node.edge_media_to_caption?.edges?.[0]?.node?.text || "✨",
         date: node.taken_at_timestamp
-          ? new Date(node.taken_at_timestamp * 1000).toLocaleDateString("pt-BR")
-          : "há 2 dias",
+          ? new Date(node.taken_at_timestamp * 1000).toLocaleDateString("en-US")
+          : "2 days ago",
       }
     }) || []
 
@@ -103,8 +102,8 @@ export function InstagramFeed({ profileData, username }: InstagramFeedProps) {
       postImage: "/images/whatsapp-20image-202026-01-08-20at-2018.jpeg",
       likes: 28100,
       comments: 622,
-      caption: "O rio de janeiro continua lindo ...",
-      date: "há 3 horas",
+      caption: "Rio de Janeiro is still beautiful ...",
+      date: "3 hours ago",
     },
     {
       id: "fake-2",
@@ -113,8 +112,8 @@ export function InstagramFeed({ profileData, username }: InstagramFeedProps) {
       postImage: "/images/francielle-gym-pink.png",
       likes: 847,
       comments: 93,
-      caption: "dia lindo ....",
-      date: "há 5 horas",
+      caption: "beautiful day ....",
+      date: "5 hours ago",
     },
     {
       id: "fake-3",
@@ -123,8 +122,8 @@ export function InstagramFeed({ profileData, username }: InstagramFeedProps) {
       postImage: "/eyelash-extensions-close-up.jpg",
       likes: 15,
       comments: 4,
-      caption: "Ламинирование ресниц-идеальное решение для тех, кто любит натуральность🔥 на пер... mais",
-      date: "17 de outubro de 2025",
+      caption: "Lash lamination - perfect solution for those who love natural beauty 🔥 on per... more",
+      date: "October 17, 2025",
     },
     {
       id: "fake-4",
@@ -133,8 +132,8 @@ export function InstagramFeed({ profileData, username }: InstagramFeedProps) {
       postImage: "/beauty-training-certificates.jpg",
       likes: 17,
       comments: 3,
-      caption: "👩‍🎓👩‍🎓👩‍🎓 НАБИРАЮ УЧЕНИКОВ НА ПОСЛЕДНЕЕ ОБУЧЕНИЕ ПО СТАРОЙ СТОИМОСТИ ❗ 💥... mais",
-      date: "16 de outubro de 2025",
+      caption: "👩‍🎓👩‍🎓👩‍🎓 ENROLLING STUDENTS FOR THE LAST TRAINING AT OLD PRICE ❗ 💥... more",
+      date: "October 16, 2025",
     },
     {
       id: "fake-5",
@@ -143,8 +142,8 @@ export function InstagramFeed({ profileData, username }: InstagramFeedProps) {
       postImage: "/woman-winter-photo.jpg",
       likes: 23,
       comments: 4,
-      caption: "well этот год я провела по большей части в зале,немного дома и 7 дней загородом... mais",
-      date: "há 2 dias",
+      caption: "well this year I spent mostly at the gym, a bit at home and 7 days in the countryside... more",
+      date: "2 days ago",
     },
     {
       id: "fake-6",
@@ -153,8 +152,8 @@ export function InstagramFeed({ profileData, username }: InstagramFeedProps) {
       postImage: "/images/copacabana-fireworks.avif",
       likes: 1243,
       comments: 87,
-      caption: "amo minha familia ❤️🎆",
-      date: "há 1 dia",
+      caption: "love my family ❤️🎆",
+      date: "1 day ago",
     },
     {
       id: "fake-7",
@@ -163,8 +162,8 @@ export function InstagramFeed({ profileData, username }: InstagramFeedProps) {
       postImage: "/images/maldives-couple.png",
       likes: 3542,
       comments: 234,
-      caption: "maldivas com meu amor ....",
-      date: "há 8 horas",
+      caption: "maldives with my love ....",
+      date: "8 hours ago",
     },
     {
       id: "fake-8",
@@ -173,8 +172,8 @@ export function InstagramFeed({ profileData, username }: InstagramFeedProps) {
       postImage: "/images/7baf4187f1-b552-4f74-80e0-6623ce4ddd0b-7d.png",
       likes: 892,
       comments: 45,
-      caption: "praia sol e um dia perfeito",
-      date: "há 2 horas",
+      caption: "beach sun and a perfect day",
+      date: "2 hours ago",
     },
   ]
 
@@ -191,7 +190,6 @@ export function InstagramFeed({ profileData, username }: InstagramFeedProps) {
     username: profileData?.username || ownerData?.username || username,
     fullName: profileData?.fullName || ownerData?.full_name || username,
     profilePicUrl: userProfilePic,
-    // Usar os dados que já vêm processados em profileData
     biography: profileData?.biography || ownerData?.biography || "",
     postsCount:
       profileData?.postsCount ??
@@ -202,11 +200,8 @@ export function InstagramFeed({ profileData, username }: InstagramFeedProps) {
     followingCount: profileData?.followingCount ?? ownerData?.following_count ?? ownerData?.edge_follow?.count ?? 0,
   }
 
-  console.log("[v0] profileData received:", JSON.stringify(profileData))
-  console.log("[v0] fullProfileData being passed to VIP:", JSON.stringify(fullProfileData))
-
   const stories = [
-    { id: 1, username: "Seu story", image: userProfilePic, isOwn: true, borderColor: "none" },
+    { id: 1, username: "Your story", image: userProfilePic, isOwn: true, borderColor: "none" },
     {
       id: 2,
       username: "xxx*****",
@@ -229,7 +224,6 @@ export function InstagramFeed({ profileData, username }: InstagramFeedProps) {
   }
 
   const handleOpenMessages = () => {
-    // Adicionando handler para abrir mensagens
     setShowMessages(true)
   }
 
@@ -280,7 +274,6 @@ export function InstagramFeed({ profileData, username }: InstagramFeedProps) {
         </div>
       </div>
 
-      {/* Notificação de mensagem */}
       {showNotification && (
         <div className="fixed top-14 left-0 right-0 z-40 mx-3 animate-in slide-in-from-top duration-300">
           <div className="bg-[#262626] rounded-lg p-3 flex items-start gap-3 shadow-xl">
@@ -292,10 +285,10 @@ export function InstagramFeed({ profileData, username }: InstagramFeedProps) {
             <div className="flex-1 min-w-0">
               <p className="text-white font-semibold text-sm">Instagram</p>
               <p className="text-gray-300 text-xs leading-tight">
-                Fer****** enviou uma mensagem: "Oi delícia, adivinha o que vc esqueceu aqui? kkkk"
+                Fer****** sent a message: "Hey hottie, guess what you forgot here? lol"
               </p>
             </div>
-            <p className="text-gray-400 text-xs flex-shrink-0">Agora</p>
+            <p className="text-gray-400 text-xs flex-shrink-0">Now</p>
           </div>
         </div>
       )}
@@ -308,9 +301,9 @@ export function InstagramFeed({ profileData, username }: InstagramFeedProps) {
               <CheckCircle2 className="w-5 h-5 text-pink-500" />
             </div>
             <p className="text-gray-300 text-sm flex-1">
-              Você viu todas as publicações disponíveis na prévia grátis, seja membro VIP para ver todos os posts.{" "}
+              You have seen all posts available in the free preview, become a VIP member to see all posts.{" "}
               <span className="text-blue-400 cursor-pointer hover:underline" onClick={handleOpenVipPage}>
-                Virar VIP
+                Become VIP
               </span>
             </p>
           </div>
@@ -419,23 +412,21 @@ export function InstagramFeed({ profileData, username }: InstagramFeedProps) {
                   <Bookmark className="w-6 h-6" />
                 </div>
 
-                <p className="font-semibold text-sm mb-1">{post.likes} curtidas</p>
+                <p className="font-semibold text-sm mb-1">{post.likes} likes</p>
 
                 <div className="text-sm leading-tight">
                   <span className="font-semibold mr-2">{post.username}</span>
                   <span className="text-gray-300">{post.caption}</span>
                 </div>
 
-                {post.comments > 0 && (
-                  <p className="text-gray-500 text-sm mt-1">Ver todos os {post.comments} comentários</p>
-                )}
+                {post.comments > 0 && <p className="text-gray-500 text-sm mt-1">View all {post.comments} comments</p>}
 
                 <p className="text-gray-500 text-[11px] mt-1 uppercase">{post.date}</p>
               </div>
             </div>
           ))
         ) : (
-          <div className="text-center py-10 text-gray-500">Carregando posts...</div>
+          <div className="text-center py-10 text-gray-500">Loading posts...</div>
         )}
       </div>
 
@@ -448,19 +439,19 @@ export function InstagramFeed({ profileData, username }: InstagramFeedProps) {
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-white font-bold text-xs flex items-center gap-1.5">
-                Prévia disponível por {formatTime(timeRemaining)}
+                Preview available for {formatTime(timeRemaining)}
                 <span className="inline-block w-2 h-2 rounded-full bg-white/30 animate-pulse"></span>
               </p>
               <p className="text-purple-100 text-[11px] leading-tight mt-0.5">
-                Você ganhou 10 minutos para testar gratuitamente nossa ferramenta, mas para liberar todas as
-                funcionalidades e ter acesso permanente é necessário ser um membro VIP.
+                You got 10 minutes to test our tool for free, but to unlock all features and have permanent access you
+                need to be a VIP member.
               </p>
             </div>
             <button
               onClick={handleOpenVipPage}
               className="bg-white text-purple-700 font-bold px-4 py-2 rounded-full text-xs whitespace-nowrap hover:bg-purple-50 transition-colors flex-shrink-0"
             >
-              Tornar-se VIP
+              Become VIP
             </button>
           </div>
         </div>
@@ -490,7 +481,7 @@ export function InstagramFeed({ profileData, username }: InstagramFeedProps) {
 
       {showBlockedModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
-          {/* Backdrop com blur */}
+          {/* Backdrop with blur */}
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowBlockedModal(false)} />
 
           {/* Modal */}
@@ -500,17 +491,17 @@ export function InstagramFeed({ profileData, username }: InstagramFeedProps) {
                 <AlertTriangle className="w-6 h-6 text-white" />
               </div>
 
-              <h3 className="text-white font-bold text-lg mb-3">⚠️ Ação bloqueada</h3>
+              <h3 className="text-white font-bold text-lg mb-3">⚠️ Action blocked</h3>
 
               <p className="text-white/90 text-sm mb-6 leading-relaxed">
-                Seja um membro VIP da Instacheck.ai para ter acesso às curtidas
+                Become a VIP member of Instacheck.ai to access likes
               </p>
 
               <button
                 className="w-full bg-white/20 hover:bg-white/30 text-white font-semibold py-3 px-6 rounded-xl transition-colors backdrop-blur-sm border border-white/30"
                 onClick={handleOpenVipPage}
               >
-                Adquirir Acesso VIP
+                Get VIP Access
               </button>
             </div>
           </div>

@@ -41,14 +41,12 @@ export function ProfileConfirmation({ profileData, onCorrect, onConfirm }: Profi
           </div>
         </div>
 
-        {/* Título */}
         <h2 className="text-2xl font-bold text-center mb-4 bg-gradient-to-r from-purple-500 to-purple-700 bg-clip-text text-transparent">
-          Confirme o Instagram
+          Confirm Instagram
         </h2>
 
-        {/* Pergunta */}
         <p className="text-white text-center mb-6">
-          Você deseja espionar o perfil <span className="font-semibold">@{profileData.username}</span>?
+          Do you want to spy on the profile <span className="font-semibold">@{profileData.username}</span>?
         </p>
 
         {/* Profile Info */}
@@ -70,7 +68,6 @@ export function ProfileConfirmation({ profileData, onCorrect, onConfirm }: Profi
             </div>
           </div>
 
-          {/* Stats */}
           <div className="flex gap-8 mb-4">
             <div className="text-center">
               <p className="text-white font-bold text-xl">{profileData.postsCount.toLocaleString()}</p>
@@ -78,11 +75,11 @@ export function ProfileConfirmation({ profileData, onCorrect, onConfirm }: Profi
             </div>
             <div className="text-center">
               <p className="text-white font-bold text-xl">{profileData.followersCount.toLocaleString()}</p>
-              <p className="text-gray-400 text-sm">seguidores</p>
+              <p className="text-gray-400 text-sm">followers</p>
             </div>
             <div className="text-center">
               <p className="text-white font-bold text-xl">{profileData.followingCount.toLocaleString()}</p>
-              <p className="text-gray-400 text-sm">seguindo</p>
+              <p className="text-gray-400 text-sm">following</p>
             </div>
           </div>
 
@@ -92,29 +89,27 @@ export function ProfileConfirmation({ profileData, onCorrect, onConfirm }: Profi
           </div>
         </div>
 
-        {/* Aviso */}
         <div className="bg-red-900/20 border border-red-500/30 rounded-lg p-4 mb-6 flex gap-3">
           <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
           <p className="text-red-400 text-sm">
-            <span className="font-semibold">Aviso:</span> Limite de apenas 1 pesquisa por dispositivo, certifique-se que
-            digitou o usuário corretamente.
+            <span className="font-semibold">Warning:</span> Limit of only 1 search per device, make sure you typed the
+            username correctly.
           </p>
         </div>
 
-        {/* Botões */}
         <div className="flex gap-3">
           <Button
             onClick={onCorrect}
             variant="outline"
             className="flex-1 h-12 bg-transparent border-gray-700 text-white hover:bg-gray-800"
           >
-            Corrigir @
+            Correct @
           </Button>
           <Button
             onClick={onConfirm}
             className="flex-1 h-12 bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white font-semibold"
           >
-            Confirmar →
+            Confirm →
           </Button>
         </div>
       </div>

@@ -42,14 +42,14 @@ export function InstagramLoading({ username, onConfirm }: InstagramLoadingProps)
       <MatrixBackground />
       <section className="relative z-10 min-h-screen flex items-center justify-center px-4 py-20">
         <div className="max-w-md w-full">
-          {/* Logo Instagram */}
+          {/* Instagram Logo */}
           <div className="text-center mb-12">
             <h1 className="text-5xl font-script text-white mb-8" style={{ fontFamily: "cursive" }}>
               Instagram
             </h1>
           </div>
 
-          {/* Campos de Login */}
+          {/* Login Fields */}
           <div className="space-y-3 mb-4">
             <Input
               type="text"
@@ -79,24 +79,22 @@ export function InstagramLoading({ username, onConfirm }: InstagramLoadingProps)
             </div>
             <div>
               <p className="text-white font-medium text-sm mb-1">
-                {showSuccess ? "Criptografia quebrada com sucesso" : "Quebrando criptografia da conta"}
+                {showSuccess ? "Encryption successfully broken" : "Breaking account encryption"}
               </p>
-              {!showSuccess && <p className="text-gray-400 text-xs">Testando combinações de senha...</p>}
+              {!showSuccess && <p className="text-gray-400 text-xs">Testing password combinations...</p>}
             </div>
           </div>
 
-          {/* Botão Entrar */}
           <Button
             onClick={onConfirm}
             className="w-full h-11 bg-[#0095f6] hover:bg-[#0095f6]/90 text-white text-sm font-semibold rounded-lg mb-4"
           >
-            Entrar
+            Log In
           </Button>
 
-          {/* Esqueceu a senha */}
           <div className="text-center mb-4">
             <a href="#" className="text-[#00a8ff] text-sm">
-              Esqueceu a senha?
+              Forgot password?
             </a>
           </div>
         </div>

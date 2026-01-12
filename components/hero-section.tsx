@@ -10,7 +10,7 @@ import { InstagramFeed } from "./instagram-feed"
 import Image from "next/image"
 
 function getDayOfWeek(): string {
-  const days = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"]
+  const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
   return days[new Date().getDay()]
 }
 
@@ -37,14 +37,15 @@ export function HeroSection() {
   const [titleComplete, setTitleComplete] = useState(false)
   const [profileCount, setProfileCount] = useState(81716)
 
-  const fullTitle = "O que seu Cônjuge faz quando está no Instagram?"
-  const fullSubtitle = "Descubra a verdade sobre qualquer pessoa, acessando o instagram dela!"
+  const fullTitle = "What does your Partner do when on Instagram?"
+  const fullSubtitle = "Discover the truth about anyone by accessing their Instagram!"
 
   useEffect(() => {
     setCurrentDay(getDayOfWeek())
     const savedSearch = localStorage.getItem("instacheck_previous_search")
     if (savedSearch) {
       setPreviousSearch(JSON.parse(savedSearch))
+      setShowLimitReached(true)
     }
   }, [])
 
@@ -78,32 +79,32 @@ export function HeroSection() {
   }, [])
 
   const renderTitle = () => {
-    const conjugeStart = fullTitle.indexOf("Cônjuge")
-    const conjugeEnd = conjugeStart + "Cônjuge".length
+    const partnerStart = fullTitle.indexOf("Partner")
+    const partnerEnd = partnerStart + "Partner".length
 
     return (
       <>
-        {displayedTitle.slice(0, conjugeStart)}
+        {displayedTitle.slice(0, partnerStart)}
         <span className="text-purple-500">
-          {displayedTitle.slice(conjugeStart, Math.min(displayedTitle.length, conjugeEnd))}
+          {displayedTitle.slice(partnerStart, Math.min(displayedTitle.length, partnerEnd))}
         </span>
-        {displayedTitle.slice(conjugeEnd)}
+        {displayedTitle.slice(partnerEnd)}
         <span className="animate-pulse">|</span>
       </>
     )
   }
 
   const renderSubtitle = () => {
-    const qualquerStart = fullSubtitle.indexOf("qualquer pessoa")
-    const qualquerEnd = qualquerStart + "qualquer pessoa".length
+    const anyoneStart = fullSubtitle.indexOf("anyone")
+    const anyoneEnd = anyoneStart + "anyone".length
 
     return (
       <>
-        {displayedSubtitle.slice(0, qualquerStart)}
+        {displayedSubtitle.slice(0, anyoneStart)}
         <span className="font-semibold text-white">
-          {displayedSubtitle.slice(qualquerStart, Math.min(displayedSubtitle.length, qualquerEnd))}
+          {displayedSubtitle.slice(anyoneStart, Math.min(displayedSubtitle.length, anyoneEnd))}
         </span>
-        {displayedSubtitle.slice(qualquerEnd)}
+        {displayedSubtitle.slice(anyoneEnd)}
         {displayedSubtitle.length < fullSubtitle.length && <span className="animate-pulse">|</span>}
       </>
     )
@@ -191,7 +192,7 @@ export function HeroSection() {
       <section className="relative min-h-screen flex items-center justify-center px-4 py-20">
         <div className="max-w-md w-full">
           <div className="bg-zinc-900/95 backdrop-blur-sm border border-zinc-800 rounded-3xl p-8">
-            {/* Foto do perfil com borda gradiente */}
+            {/* Profile photo with gradient border */}
             <div className="flex justify-center mb-6">
               <div className="relative">
                 <div className="w-32 h-32 rounded-full p-1 bg-gradient-to-tr from-green-500 via-purple-500 to-pink-500">
@@ -209,27 +210,22 @@ export function HeroSection() {
               </div>
             </div>
 
-            {/* Título Limite Atingido */}
             <div className="flex items-center justify-center gap-2 mb-4">
               <AlertCircle className="w-6 h-6 text-red-500" />
-              <h2 className="text-2xl font-bold text-red-500">Limite Atingido</h2>
+              <h2 className="text-2xl font-bold text-red-500">Limit Reached</h2>
             </div>
 
-            {/* Texto explicativo */}
             <p className="text-center text-gray-300 mb-2">
-              Você já utilizou sua <span className="font-bold text-white">pesquisa gratuita</span>
+              You have already used your <span className="font-bold text-white">free search</span>
             </p>
             <p className="text-center text-gray-300 mb-6">
-              para espionar <span className="text-purple-500 font-semibold">@{previousSearch.username}</span>
+              to spy on <span className="text-purple-500 font-semibold">@{previousSearch.username}</span>
             </p>
 
-            {/* Texto sobre acesso VIP */}
             <p className="text-center text-gray-400 mb-6">
-              Adquira o <span className="font-bold text-white">acesso VIP</span> e tenha acesso ao instagram completo
-              agora mesmo!
+              Get <span className="font-bold text-white">VIP access</span> and have full Instagram access right now!
             </p>
 
-            {/* Botão Desbloquear */}
             <Button
               onClick={() => {
                 window.location.href = "https://pay.mycheckoutt.com/01997889-d90f-7176-b1ad-330b2aadd114?ref="
@@ -237,14 +233,13 @@ export function HeroSection() {
               className="w-full h-14 bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-700 hover:to-purple-600 text-white text-lg font-semibold rounded-2xl mb-4 flex items-center justify-center gap-2"
             >
               <Lock className="w-5 h-5" />
-              Desbloquear Acesso VIP
+              Unlock VIP Access
             </Button>
 
-            {/* Aviso de identidade comprometida */}
             <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-4">
               <p className="text-center text-red-400 text-sm">
-                <span className="font-bold">Sua identidade está comprometida!</span> {previousSearch.fullName} pode ser
-                avisado sobre sua espionagem, somente membros VIP's tem sigilo preservado nas espionagens.
+                <span className="font-bold">Your identity is compromised!</span> {previousSearch.fullName} may be
+                notified about your spying, only VIP members have their privacy preserved during spying.
               </p>
             </div>
           </div>
@@ -322,13 +317,13 @@ export function HeroSection() {
           ) : (
             <div className="mb-8">
               <p className="text-gray-400 text-center mb-6 text-base">
-                Digite o nome de usuário da pessoa a ser espionada, sem o arroba "@"
+                Enter the username of the person to be spied on, without the "@" symbol
               </p>
               <div className="relative">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-purple-500 text-lg font-mono">@</span>
                 <Input
                   type="text"
-                  placeholder="Ex: nomedoconjuge_10"
+                  placeholder="Ex: partner_username"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   className="bg-transparent border-gray-700 text-white pl-8 h-12 text-base placeholder:text-gray-600"
@@ -342,29 +337,29 @@ export function HeroSection() {
             className="w-full h-14 bg-purple-600 hover:bg-purple-700 text-white text-lg font-semibold rounded-2xl mb-8 flex items-center justify-center gap-2"
           >
             <Eye className="w-5 h-5" />
-            Espionar Agora
+            Spy Now
           </Button>
 
           <div className="flex items-center justify-center gap-6 mb-8 flex-wrap">
             <div className="flex items-center gap-2 text-gray-300 text-sm">
               <Lock className="w-4 h-4 text-purple-500" />
-              <span>100% Anônimo</span>
+              <span>100% Anonymous</span>
             </div>
             <div className="flex items-center gap-2 text-gray-300 text-sm">
               <Key className="w-4 h-4 text-purple-500" />
-              <span>Sem Senha</span>
+              <span>No Password</span>
             </div>
             <div className="flex items-center gap-2 text-gray-300 text-sm">
               <Check className="w-4 h-4 text-purple-500" />
-              <span>Teste Grátis</span>
+              <span>Free Trial</span>
             </div>
           </div>
         </div>
 
         <div className="text-center mt-6">
           <p className="text-gray-400 text-sm">
-            <span className="text-purple-500 font-semibold">+{profileCount.toLocaleString("pt-BR")}</span> perfis
-            analisados hoje ({currentDay || "..."})
+            <span className="text-purple-500 font-semibold">+{profileCount.toLocaleString("en-US")}</span> profiles
+            analyzed today ({currentDay || "..."})
           </p>
         </div>
       </div>

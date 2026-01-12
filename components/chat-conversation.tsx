@@ -1,6 +1,18 @@
 "use client"
 
-import { ArrowLeft, Phone, Video, Camera, Mic, ImageIcon, Smile, Heart, Play, VolumeX } from "lucide-react"
+import {
+  ArrowLeft,
+  Phone,
+  Video,
+  Camera,
+  Mic,
+  ImageIcon,
+  Smile,
+  Heart,
+  Play,
+  VolumeX,
+  AlertTriangle,
+} from "lucide-react"
 import { useState } from "react"
 
 interface ChatConversationProps {
@@ -31,7 +43,7 @@ function ReelCard({
 }: ReelCardProps) {
   return (
     <div className="bg-[#262626] rounded-xl overflow-hidden max-w-[280px]">
-      {/* Header do reel */}
+      {/* Reel header */}
       <div className="flex items-center gap-2 px-3 py-2">
         <div className="w-7 h-7 rounded-full overflow-hidden">
           <img src={creatorAvatar || "/placeholder.svg"} alt={creatorUsername} className="w-full h-full object-cover" />
@@ -39,7 +51,7 @@ function ReelCard({
         <span className="text-white text-sm font-medium">{creatorUsername}</span>
       </div>
 
-      {/* Se for post do Twitter/X */}
+      {/* If Twitter/X post */}
       {isTwitterPost && (
         <div className="px-3 pb-2">
           <div className="flex items-center gap-2 mb-1">
@@ -62,22 +74,22 @@ function ReelCard({
         </div>
       )}
 
-      {/* Thumbnail do vídeo */}
+      {/* Video thumbnail */}
       <div className="relative">
         <img src={thumbnail || "/placeholder.svg"} alt="Reel" className="w-full aspect-[9/16] object-cover" />
-        {/* Botão de play central */}
+        {/* Central play button */}
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="w-14 h-14 rounded-full bg-white/30 backdrop-blur-sm flex items-center justify-center">
             <Play className="w-7 h-7 text-white fill-white ml-1" />
           </div>
         </div>
-        {/* Ícone de reels no canto */}
+        {/* Reels icon in corner */}
         <div className="absolute bottom-3 left-3 bg-black/50 rounded-lg p-1.5">
           <Play className="w-5 h-5 text-white fill-white" />
         </div>
       </div>
 
-      {/* Legenda se houver */}
+      {/* Caption if any */}
       {caption && (
         <div className="px-3 py-2">
           <p className="text-white text-sm">{caption}</p>
@@ -114,7 +126,7 @@ function AudioWithTranscription({ duration, onClick }: { duration: string; onCli
   return (
     <div className="flex flex-col gap-1">
       <AudioMessage duration={duration} onClick={onClick} />
-      <span className="text-purple-400 text-xs ml-1 cursor-pointer hover:underline">Ver transcrição</span>
+      <span className="text-purple-400 text-xs ml-1 cursor-pointer hover:underline">View transcription</span>
     </div>
   )
 }
@@ -144,31 +156,31 @@ const conversationsData: Record<
     reel?: ReelCardProps
     audioDuration?: string
     audioDescription?: string
-    blurIndices?: number[] // Adicionando índices de blur
+    blurIndices?: number[]
   }>
 > = {
-  // Conversa 1 - Fer*****
+  // Conversation 1 - Fer*****
   1: [
-    { id: 1, type: "date", text: "ONTEM, 22:30" },
-    { id: 2, type: "received", text: "Oi delícia, adivinha o que vc esqueceu aqui em casa... 😏", blurIndices: [1, 6] },
-    { id: 3, type: "sent", text: "Hmm será que eu esqueci de propósito? 🔥", blurIndices: [4] },
-    { id: 4, type: "received", text: "Ahhh safadinho(a) kkkk", blurIndices: [1] },
+    { id: 1, type: "date", text: "YESTERDAY, 22:30" },
+    { id: 2, type: "received", text: "Hey hottie, guess what you forgot at my place... 😏", blurIndices: [1, 6] },
+    { id: 3, type: "sent", text: "Hmm maybe I forgot on purpose? 🔥", blurIndices: [4] },
+    { id: 4, type: "received", text: "Ahhh naughty lol", blurIndices: [1] },
     { id: 5, type: "received", content: "audio", audioDuration: "0:23" },
-    { id: 6, type: "sent", text: "Para de me provocar assim...", blurIndices: [3] },
-    { id: 7, type: "received", text: "Provocar? Eu? Imagina 😇", blurIndices: [] },
-    { id: 8, type: "date", text: "HOJE, 10:15" },
-    { id: 9, type: "received", text: "Bom dia... acordei pensando em vc 🥵", blurIndices: [3, 4] },
-    { id: 10, type: "sent", text: "Pensando como? Me conta...", blurIndices: [1] },
+    { id: 6, type: "sent", text: "Stop teasing me like that...", blurIndices: [3] },
+    { id: 7, type: "received", text: "Teasing? Me? Never 😇", blurIndices: [] },
+    { id: 8, type: "date", text: "TODAY, 10:15" },
+    { id: 9, type: "received", text: "Good morning... woke up thinking about you 🥵", blurIndices: [3, 4] },
+    { id: 10, type: "sent", text: "Thinking how? Tell me...", blurIndices: [1] },
     { id: 11, type: "received", content: "audio", audioDuration: "0:45" },
-    { id: 12, type: "received", text: "Pessoalmente eu te conto melhor 😏", blurIndices: [0, 4] },
-    { id: 13, type: "sent", text: "Tá me deixando curioso(a)...", blurIndices: [2] },
-    { id: 14, type: "received", text: "Essa é a intenção 🔥", blurIndices: [3] },
+    { id: 12, type: "received", text: "I'll tell you better in person 😏", blurIndices: [0, 4] },
+    { id: 13, type: "sent", text: "You're making me curious...", blurIndices: [2] },
+    { id: 14, type: "received", text: "That's the intention 🔥", blurIndices: [3] },
     { id: 15, type: "reaction", emoji: "🥵" },
   ],
 
-  // Conversa 2 - Ash***** (reels - mantém como estava)
+  // Conversation 2 - Ash***** (reels - keeps as was)
   2: [
-    { id: 1, type: "date", text: "27 DE NOV, 20:15" },
+    { id: 1, type: "date", text: "NOV 27, 20:15" },
     {
       id: 2,
       type: "received",
@@ -180,8 +192,8 @@ const conversationsData: Record<
       },
     },
     { id: 3, type: "reaction", emoji: "🥲" },
-    { id: 4, type: "sent", text: "Esse achei triste", blurIndices: [1] },
-    { id: 5, type: "date", text: "29 DE NOV, 14:08" },
+    { id: 4, type: "sent", text: "Found this one sad", blurIndices: [1] },
+    { id: 5, type: "date", text: "NOV 29, 14:08" },
     {
       id: 6,
       type: "sent",
@@ -192,7 +204,7 @@ const conversationsData: Record<
         thumbnail: "/beetle-insect-on-wood.jpg",
         isTwitterPost: true,
         twitterHandle: "safadosdesejos",
-        twitterText: "No pêlo e no ritmo 👍",
+        twitterText: "Raw and on beat 👍",
       },
     },
     { id: 7, type: "date", text: "05:44" },
@@ -204,7 +216,7 @@ const conversationsData: Record<
         creatorAvatar: "/morimura-avatar-japanese.jpg",
         creatorUsername: "morimura",
         thumbnail: "/man-presenting-on-tv-screen-office.jpg",
-        caption: "Traduzindo a linguagem das mulheres:",
+        caption: "Translating women's language:",
       },
     },
     {
@@ -217,10 +229,10 @@ const conversationsData: Record<
         thumbnail: "/girl-thinking-classroom.jpg",
         isTwitterPost: true,
         twitterHandle: "Jonas.milgrau",
-        twitterText: "João Pedro está no prime.",
+        twitterText: "João Pedro is in his prime.",
       },
     },
-    { id: 10, type: "date", text: "25 DE NOV, 15:22" },
+    { id: 10, type: "date", text: "NOV 25, 15:22" },
     {
       id: 11,
       type: "received",
@@ -229,7 +241,7 @@ const conversationsData: Record<
         creatorAvatar: "/tinhooficial-avatar.jpg",
         creatorUsername: "tinhooficial",
         thumbnail: "/guy-with-hat-drinking-soda-blue-shirt.jpg",
-        caption: "Vou morrer burro e solteiro 🤫🤫🤫",
+        caption: "I'll die dumb and single 🤫🤫🤫",
       },
     },
     { id: 12, type: "reaction", emoji: "😂" },
@@ -241,10 +253,10 @@ const conversationsData: Record<
         creatorAvatar: "/ikarozets-avatar.jpg",
         creatorUsername: "ikarozets",
         thumbnail: "/young-man-white-shirt-street.jpg",
-        caption: "Nunca pensei que um dia ia passar por isso",
+        caption: "Never thought I'd go through this",
       },
     },
-    { id: 14, type: "date", text: "ONTEM, 18:45" },
+    { id: 14, type: "date", text: "YESTERDAY, 18:45" },
     {
       id: 15,
       type: "received",
@@ -257,68 +269,68 @@ const conversationsData: Record<
     },
   ],
 
-  // Conversa 3 - Lac*****
+  // Conversation 3 - Lac*****
   3: [
-    { id: 1, type: "date", text: "ONTEM, 19:45" },
-    { id: 2, type: "sent", text: "E aí, sumido(a)... tava com saudade", blurIndices: [1, 4] },
-    { id: 3, type: "received", text: "Saudade é? Sei... 😏", blurIndices: [0] },
-    { id: 4, type: "sent", text: "Tô falando sério", blurIndices: [] },
+    { id: 1, type: "date", text: "YESTERDAY, 19:45" },
+    { id: 2, type: "sent", text: "Hey stranger... I missed you", blurIndices: [1, 4] },
+    { id: 3, type: "received", text: "Missed me? Sure... 😏", blurIndices: [0] },
+    { id: 4, type: "sent", text: "I'm being serious", blurIndices: [] },
     { id: 5, type: "received", content: "audio", audioDuration: "0:18" },
-    { id: 6, type: "sent", text: "Para de rir de mim kkkk", blurIndices: [2, 3] },
-    { id: 7, type: "received", text: "Vc some e depois vem com saudade né", blurIndices: [1, 5] },
-    { id: 8, type: "sent", text: "Posso compensar 🔥", blurIndices: [1] },
-    { id: 9, type: "received", text: "Hmm como?", blurIndices: [] },
+    { id: 6, type: "sent", text: "Stop laughing at me lol", blurIndices: [2, 3] },
+    { id: 7, type: "received", text: "You disappear then come back missing me", blurIndices: [1, 5] },
+    { id: 8, type: "sent", text: "I can make it up to you 🔥", blurIndices: [1] },
+    { id: 9, type: "received", text: "Hmm how?", blurIndices: [] },
     { id: 10, type: "sent", content: "audio", audioDuration: "0:32" },
-    { id: 11, type: "received", text: "Opa... gostei da proposta 😈", blurIndices: [1, 3] },
-    { id: 12, type: "date", text: "HOJE, 14:20" },
-    { id: 13, type: "sent", text: "E aí, vamos marcar?", blurIndices: [2] },
-    { id: 14, type: "received", text: "Blz depois a gente se fala", blurIndices: [] },
+    { id: 11, type: "received", text: "Ooh... liked the proposal 😈", blurIndices: [1, 3] },
+    { id: 12, type: "date", text: "TODAY, 14:20" },
+    { id: 13, type: "sent", text: "So, shall we schedule?", blurIndices: [2] },
+    { id: 14, type: "received", text: "Ok we'll talk later", blurIndices: [] },
     { id: 15, type: "reaction", emoji: "😘" },
   ],
 
-  // Conversa 4 - And*****
+  // Conversation 4 - And*****
   4: [
-    { id: 1, type: "date", text: "ANTEONTEM, 21:00" },
-    { id: 2, type: "received", text: "Vi que vc tava online e não mandou mensagem 😤", blurIndices: [3, 6] },
-    { id: 3, type: "sent", text: "Kkkkk tava esperando vc vir falar", blurIndices: [2] },
-    { id: 4, type: "received", text: "Ah é? Jogando charme?", blurIndices: [2] },
-    { id: 5, type: "sent", text: "Funcionou né 😏", blurIndices: [0] },
+    { id: 1, type: "date", text: "DAY BEFORE YESTERDAY, 21:00" },
+    { id: 2, type: "received", text: "Saw you were online and didn't text me 😤", blurIndices: [3, 6] },
+    { id: 3, type: "sent", text: "Lol was waiting for you to text first", blurIndices: [2] },
+    { id: 4, type: "received", text: "Oh really? Playing hard to get?", blurIndices: [2] },
+    { id: 5, type: "sent", text: "It worked right 😏", blurIndices: [0] },
     { id: 6, type: "received", content: "audio", audioDuration: "0:28" },
-    { id: 7, type: "sent", text: "Essa risada... 🥵", blurIndices: [1] },
-    { id: 8, type: "received", text: "Para kkkkk", blurIndices: [] },
-    { id: 9, type: "date", text: "ONTEM, 15:30" },
-    { id: 10, type: "sent", text: "Sonhei com vc", blurIndices: [1] },
-    { id: 11, type: "received", text: "Eita... conta mais 👀", blurIndices: [1] },
+    { id: 7, type: "sent", text: "That laugh... 🥵", blurIndices: [1] },
+    { id: 8, type: "received", text: "Stop lol", blurIndices: [] },
+    { id: 9, type: "date", text: "YESTERDAY, 15:30" },
+    { id: 10, type: "sent", text: "Dreamed about you", blurIndices: [1] },
+    { id: 11, type: "received", text: "Whoa... tell me more 👀", blurIndices: [1] },
     { id: 12, type: "sent", content: "audio", audioDuration: "0:55" },
-    { id: 13, type: "received", text: "Meu Deus kkkk", blurIndices: [] },
+    { id: 13, type: "received", text: "Oh my God lol", blurIndices: [] },
     { id: 14, type: "reaction", emoji: "👍" },
-    { id: 15, type: "sent", text: "Reagiu com 👍 à sua mensagem", blurIndices: [] },
+    { id: 15, type: "sent", text: "Reacted with 👍 to your message", blurIndices: [] },
   ],
 
-  // Conversa 5 - Bru****
+  // Conversation 5 - Bru****
   5: [
-    { id: 1, type: "date", text: "3 DIAS ATRÁS" },
-    { id: 2, type: "received", text: "Tô chegando na cidade semana que vem 👀", blurIndices: [2, 3] },
-    { id: 3, type: "sent", text: "Sério?! Vem me ver né", blurIndices: [2] },
-    { id: 4, type: "received", text: "Se vc quiser...", blurIndices: [1] },
-    { id: 5, type: "sent", text: "Para de se fazer de difícil 🔥", blurIndices: [2, 4] },
+    { id: 1, type: "date", text: "3 DAYS AGO" },
+    { id: 2, type: "received", text: "I'm coming to town next week 👀", blurIndices: [2, 3] },
+    { id: 3, type: "sent", text: "Really?! Coming to see me right", blurIndices: [2] },
+    { id: 4, type: "received", text: "If you want...", blurIndices: [1] },
+    { id: 5, type: "sent", text: "Stop playing hard to get 🔥", blurIndices: [2, 4] },
     { id: 6, type: "received", content: "audio", audioDuration: "0:41" },
-    { id: 7, type: "sent", text: "Agora fiquei ansioso(a)", blurIndices: [1] },
-    { id: 8, type: "date", text: "ONTEM, 20:15" },
-    { id: 9, type: "received", text: "Já reservei o hotel... quarto com vista 😏", blurIndices: [2, 4] },
-    { id: 10, type: "sent", text: "A vista vai ser a última coisa que a gente vai olhar", blurIndices: [1, 5, 8] },
+    { id: 7, type: "sent", text: "Now I'm excited", blurIndices: [1] },
+    { id: 8, type: "date", text: "YESTERDAY, 20:15" },
+    { id: 9, type: "received", text: "Already booked the hotel... room with a view 😏", blurIndices: [2, 4] },
+    { id: 10, type: "sent", text: "The view will be the last thing we'll look at", blurIndices: [1, 5, 8] },
     { id: 11, type: "received", text: "🥵🥵🥵", blurIndices: [] },
-    { id: 12, type: "received", text: "Estou na cidade e queria te ver", blurIndices: [2, 5] },
-    { id: 13, type: "sent", text: "Manda a localização", blurIndices: [2] },
+    { id: 12, type: "received", text: "I'm in town and wanted to see you", blurIndices: [2, 5] },
+    { id: 13, type: "sent", text: "Send me the location", blurIndices: [2] },
     { id: 14, type: "received", content: "audio", audioDuration: "0:15" },
-    { id: 15, type: "received", text: "Vem logo...", blurIndices: [0] },
+    { id: 15, type: "received", text: "Come quick...", blurIndices: [0] },
     { id: 16, type: "reaction", emoji: "🔥" },
   ],
 
-  // Conversa 6 - lui*****
+  // Conversation 6 - lui*****
   6: [
-    { id: 1, type: "date", text: "4 DIAS ATRÁS" },
-    { id: 2, type: "received", text: "Olha esse reel kkkk lembrei de vc", blurIndices: [2, 4] },
+    { id: 1, type: "date", text: "4 DAYS AGO" },
+    { id: 2, type: "received", text: "Check this reel lol reminded me of you", blurIndices: [2, 4] },
     {
       id: 3,
       type: "received",
@@ -327,58 +339,58 @@ const conversationsData: Record<
         creatorAvatar: "/dr-diego-avatar.jpg",
         creatorUsername: "dr.diegooficial",
         thumbnail: "/doctor-speaking-video.jpg",
-        caption: "A verdade que ninguém te conta...",
+        caption: "The truth nobody tells you...",
       },
     },
-    { id: 4, type: "sent", text: "Kkkkk por que lembrou de mim?", blurIndices: [2] },
-    { id: 5, type: "received", text: "Pq vc é assim 😏", blurIndices: [3] },
-    { id: 6, type: "sent", text: "Assim como?", blurIndices: [] },
+    { id: 4, type: "sent", text: "Lol why did it remind you of me?", blurIndices: [2] },
+    { id: 5, type: "received", text: "Because you're like this 😏", blurIndices: [3] },
+    { id: 6, type: "sent", text: "Like what?", blurIndices: [] },
     { id: 7, type: "received", content: "audio", audioDuration: "0:33" },
-    { id: 8, type: "sent", text: "Hmm entendi... gostou então né 🔥", blurIndices: [1, 3] },
-    { id: 9, type: "received", text: "Talvez...", blurIndices: [] },
-    { id: 10, type: "date", text: "ANTEONTEM" },
-    { id: 11, type: "sent", text: "E aí, quando vai parar de talvez e assumir?", blurIndices: [3, 5] },
-    { id: 12, type: "received", text: "Assumir o que?", blurIndices: [1] },
-    { id: 13, type: "sent", text: "Que me quer 😈", blurIndices: [1] },
+    { id: 8, type: "sent", text: "Hmm got it... so you liked it right 🔥", blurIndices: [1, 3] },
+    { id: 9, type: "received", text: "Maybe...", blurIndices: [] },
+    { id: 10, type: "date", text: "DAY BEFORE YESTERDAY" },
+    { id: 11, type: "sent", text: "So, when will you stop with maybe and admit it?", blurIndices: [3, 5] },
+    { id: 12, type: "received", text: "Admit what?", blurIndices: [1] },
+    { id: 13, type: "sent", text: "That you want me 😈", blurIndices: [1] },
     { id: 14, type: "received", content: "audio", audioDuration: "0:22" },
     { id: 15, type: "reaction", emoji: "😏" },
   ],
 
-  // Conversa 7 - ron*****
+  // Conversation 7 - ron*****
   7: [
-    { id: 1, type: "date", text: "SÁBADO, 23:45" },
-    { id: 2, type: "received", text: "Oi... tô aqui pensando em umas coisas 🥵", blurIndices: [3, 5] },
-    { id: 3, type: "sent", text: "Que coisas? 👀", blurIndices: [1] },
+    { id: 1, type: "date", text: "SATURDAY, 23:45" },
+    { id: 2, type: "received", text: "Hey... here thinking about some things 🥵", blurIndices: [3, 5] },
+    { id: 3, type: "sent", text: "What things? 👀", blurIndices: [1] },
     { id: 4, type: "received", content: "audio", audioDuration: "0:48" },
-    { id: 5, type: "sent", text: "Meu Deus... agora fiquei assim também", blurIndices: [2, 4] },
-    { id: 6, type: "received", text: "Assim como? 😏", blurIndices: [0] },
-    { id: 7, type: "sent", text: "Vc sabe...", blurIndices: [1] },
-    { id: 8, type: "received", text: "Quero ouvir vc falando", blurIndices: [1, 3] },
+    { id: 5, type: "sent", text: "Oh my... now I'm feeling it too", blurIndices: [2, 4] },
+    { id: 6, type: "received", text: "Feeling what? 😏", blurIndices: [0] },
+    { id: 7, type: "sent", text: "You know...", blurIndices: [1] },
+    { id: 8, type: "received", text: "I want to hear you say it", blurIndices: [1, 3] },
     { id: 9, type: "sent", content: "audio", audioDuration: "0:35" },
-    { id: 10, type: "received", text: "🔥🔥🔥 preciso te ver logo", blurIndices: [1, 3] },
-    { id: 11, type: "date", text: "DOMINGO" },
-    { id: 12, type: "sent", text: "Acordei com saudade", blurIndices: [2] },
-    { id: 13, type: "received", text: "De mim ou do que eu falei ontem?", blurIndices: [1, 5] },
-    { id: 14, type: "sent", text: "Dos dois 😈", blurIndices: [1] },
+    { id: 10, type: "received", text: "🔥🔥🔥 need to see you soon", blurIndices: [1, 3] },
+    { id: 11, type: "date", text: "SUNDAY" },
+    { id: 12, type: "sent", text: "Woke up missing you", blurIndices: [2] },
+    { id: 13, type: "received", text: "Missing me or what I said last night?", blurIndices: [1, 5] },
+    { id: 14, type: "sent", text: "Both 😈", blurIndices: [1] },
     { id: 15, type: "received", content: "audio", audioDuration: "0:19" },
   ],
 
-  // Conversa 8 - alex*****
+  // Conversation 8 - alex*****
   8: [
-    { id: 1, type: "date", text: "TERÇA, 21:00" },
-    { id: 2, type: "received", text: "Tava vendo suas fotos... vc tá diferente 🔥", blurIndices: [1, 3, 5] },
-    { id: 3, type: "sent", text: "Diferente bom ou ruim?", blurIndices: [0] },
-    { id: 4, type: "received", text: "Muito bom... demais até", blurIndices: [1, 3] },
+    { id: 1, type: "date", text: "TUESDAY, 21:00" },
+    { id: 2, type: "received", text: "Was looking at your photos... you look different 🔥", blurIndices: [1, 3, 5] },
+    { id: 3, type: "sent", text: "Different good or bad?", blurIndices: [0] },
+    { id: 4, type: "received", text: "Very good... too good even", blurIndices: [1, 3] },
     { id: 5, type: "received", content: "audio", audioDuration: "0:27" },
-    { id: 6, type: "sent", text: "Obrigado(a)... vc também tá bem hein 😏", blurIndices: [3, 5] },
-    { id: 7, type: "received", text: "A gente combina né", blurIndices: [1] },
-    { id: 8, type: "sent", text: "Em tudo 🔥", blurIndices: [1] },
-    { id: 9, type: "date", text: "QUARTA, 00:30" },
+    { id: 6, type: "sent", text: "Thanks... you look good too 😏", blurIndices: [3, 5] },
+    { id: 7, type: "received", text: "We make a good match right", blurIndices: [1] },
+    { id: 8, type: "sent", text: "In everything 🔥", blurIndices: [1] },
+    { id: 9, type: "date", text: "WEDNESDAY, 00:30" },
     { id: 10, type: "received", content: "audio", audioDuration: "0:52" },
-    { id: 11, type: "sent", text: "Para de mandar áudio assim de madrugada", blurIndices: [2, 4] },
-    { id: 12, type: "received", text: "Por quê? Vc não gosta?", blurIndices: [2] },
-    { id: 13, type: "sent", text: "Gosto demais... esse é o problema 🥵", blurIndices: [1, 4] },
-    { id: 14, type: "received", text: "Então deixa eu ser seu problema 😈", blurIndices: [1, 4] },
+    { id: 11, type: "sent", text: "Stop sending audios like this at night", blurIndices: [2, 4] },
+    { id: 12, type: "received", text: "Why? Don't you like it?", blurIndices: [2] },
+    { id: 13, type: "sent", text: "I like it too much... that's the problem 🥵", blurIndices: [1, 4] },
+    { id: 14, type: "received", text: "Then let me be your problem 😈", blurIndices: [1, 4] },
     { id: 15, type: "reaction", emoji: "💀" },
   ],
 }
@@ -386,11 +398,40 @@ const conversationsData: Record<
 export default function ChatConversation({ onBack, username, avatar, conversationId }: ChatConversationProps) {
   const [message, setMessage] = useState("")
   const [showVipModal, setShowVipModal] = useState(false)
+  const [showBlockedModal, setShowBlockedModal] = useState(false)
 
   const chatMessages = conversationId ? conversationsData[conversationId] || [] : []
 
   return (
     <div className="bg-[#000000] text-white min-h-screen flex flex-col max-w-[480px] mx-auto">
+      {showBlockedModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
+          onClick={() => setShowBlockedModal(false)}
+        >
+          <div
+            className="bg-gradient-to-b from-[#5a3d3d] to-[#4a2d2d] rounded-2xl px-8 py-6 mx-4 text-center max-w-[320px] shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-center gap-2 mb-3">
+              <AlertTriangle className="w-5 h-5 text-yellow-400" />
+              <h3 className="text-white text-lg font-semibold">Action blocked</h3>
+            </div>
+            <p className="text-gray-200 text-sm mb-5">
+              Become a VIP member of Stalkea.ai
+              <br />
+              to unlock this conversation
+            </p>
+            <button
+              className="w-full bg-[#8b6b6b] hover:bg-[#9a7a7a] text-white font-medium py-3 px-6 rounded-xl transition-colors"
+              onClick={() => setShowBlockedModal(false)}
+            >
+              Get VIP Access
+            </button>
+          </div>
+        </div>
+      )}
+
       {showVipModal && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60"
@@ -401,9 +442,9 @@ export default function ChatConversation({ onBack, username, avatar, conversatio
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="text-white text-lg font-medium mb-4">
-              Seja membro VIP para
+              Become a VIP member to
               <br />
-              liberar o volume
+              unlock volume
             </h3>
             <div className="flex justify-center mb-4">
               <VolumeX className="w-16 h-16 text-gray-400" strokeWidth={1.5} />
@@ -427,7 +468,7 @@ export default function ChatConversation({ onBack, username, avatar, conversatio
             </div>
             <div>
               <span className="font-semibold text-base">{username}</span>
-              <p className="text-xs text-gray-400">Online há 78 h</p>
+              <p className="text-xs text-gray-400">Online 78 h ago</p>
             </div>
           </div>
           <div className="flex items-center gap-5">
@@ -444,7 +485,7 @@ export default function ChatConversation({ onBack, username, avatar, conversatio
             <div className="w-20 h-20 rounded-full bg-[#262626] flex items-center justify-center mb-4">
               <ImageIcon className="w-10 h-10 text-gray-500" />
             </div>
-            <p className="text-gray-400 text-sm">Nenhuma mensagem ainda</p>
+            <p className="text-gray-400 text-sm">No messages yet</p>
           </div>
         ) : (
           chatMessages.map((msg) => {
@@ -537,23 +578,24 @@ export default function ChatConversation({ onBack, username, avatar, conversatio
 
       {/* Input Area */}
       <div className="sticky bottom-0 bg-[#000000] border-t border-gray-800 px-4 py-3">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center">
+        <div className="flex items-center gap-3 cursor-pointer" onClick={() => setShowBlockedModal(true)}>
+          <div className="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center pointer-events-none">
             <Camera className="w-5 h-5 text-white" />
           </div>
-          <div className="flex-1 bg-[#262626] rounded-full px-4 py-2.5 flex items-center">
+          <div className="flex-1 bg-[#262626] rounded-full px-4 py-2.5 flex items-center pointer-events-none">
             <input
               type="text"
-              placeholder="Mensagem..."
+              placeholder="Message..."
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="bg-transparent text-white text-sm flex-1 outline-none"
+              className="bg-transparent text-white text-sm flex-1 outline-none cursor-pointer"
+              readOnly
             />
           </div>
-          <Mic className="w-6 h-6 text-white" />
-          <ImageIcon className="w-6 h-6 text-white" />
-          <Smile className="w-6 h-6 text-white" />
-          <Heart className="w-6 h-6 text-white" />
+          <Mic className="w-6 h-6 text-white pointer-events-none" />
+          <ImageIcon className="w-6 h-6 text-white pointer-events-none" />
+          <Smile className="w-6 h-6 text-white pointer-events-none" />
+          <Heart className="w-6 h-6 text-white pointer-events-none" />
         </div>
       </div>
     </div>

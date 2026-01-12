@@ -53,11 +53,11 @@ export default function InstagramMessages({ onBack, username, profilePicUrl, pro
   const notes = [
     {
       id: 1,
-      username: "Sua nota",
+      username: "Your note",
       image: proxyUserImage,
       isOwn: true,
       hasNote: false,
-      noteText: "Conte as novidades",
+      noteText: "Share updates",
       hasMusic: false,
       musicName: "",
     },
@@ -66,7 +66,7 @@ export default function InstagramMessages({ onBack, username, profilePicUrl, pro
       username: "Yoa*******",
       image: "/images/1.jpeg",
       hasNote: true,
-      noteText: "Preguiça Hoje 😮‍💨😮‍💨",
+      noteText: "Feeling lazy today 😮‍💨😮‍💨",
       hasMusic: false,
       musicName: "",
     },
@@ -77,15 +77,15 @@ export default function InstagramMessages({ onBack, username, profilePicUrl, pro
       hasNote: true,
       noteText: "",
       hasMusic: true,
-      musicName: "Coraçê",
-      musicArtist: "Grupo Menos...",
+      musicName: "Heart",
+      musicArtist: "Less Group...",
     },
     {
       id: 4,
       username: "Swi*******",
       image: "/woman-smiling-photo.jpg",
       hasNote: true,
-      noteText: "O vontde fudê a 3 🥵",
+      noteText: "In the mood 🥵",
       hasMusic: false,
       musicName: "",
     },
@@ -94,7 +94,7 @@ export default function InstagramMessages({ onBack, username, profilePicUrl, pro
       username: "Mar*******",
       image: "/brunette-woman-profile.jpg",
       hasNote: true,
-      noteText: "bora sair? 🔥",
+      noteText: "let's hang out? 🔥",
       hasMusic: false,
       musicName: "",
     },
@@ -104,8 +104,8 @@ export default function InstagramMessages({ onBack, username, profilePicUrl, pro
     {
       id: 1,
       username: "Fer*****",
-      message: "Oi delícia, adivinha o que vc esquec...",
-      time: "Agora",
+      message: "Hey hottie, guess what you forgot...",
+      time: "Now",
       unread: true,
       locked: false,
       avatar: "/images/2.jpeg",
@@ -113,7 +113,7 @@ export default function InstagramMessages({ onBack, username, profilePicUrl, pro
     {
       id: 2,
       username: "Ash*****",
-      message: "Encaminhou um reel de jor...",
+      message: "Forwarded a reel from jor...",
       time: "33 min",
       unread: true,
       locked: false,
@@ -122,7 +122,7 @@ export default function InstagramMessages({ onBack, username, profilePicUrl, pro
     {
       id: 3,
       username: "Lac*****",
-      message: "Blz depois a gente se fala",
+      message: "Ok we'll talk later",
       time: "2 h",
       unread: false,
       locked: false,
@@ -131,7 +131,7 @@ export default function InstagramMessages({ onBack, username, profilePicUrl, pro
     {
       id: 4,
       username: "And*****",
-      message: "Reagiu com 👍 à sua mensagem",
+      message: "Reacted with 👍 to your message",
       time: "6 h",
       unread: false,
       locked: false,
@@ -140,7 +140,7 @@ export default function InstagramMessages({ onBack, username, profilePicUrl, pro
     {
       id: 5,
       username: "Bru****",
-      message: "4 novas mensagens",
+      message: "4 new messages",
       time: "22 h",
       unread: true,
       locked: false,
@@ -149,7 +149,7 @@ export default function InstagramMessages({ onBack, username, profilePicUrl, pro
     {
       id: 6,
       username: "lui*****",
-      message: "Enviou um reel de dr.diegooficial",
+      message: "Sent a reel from dr.diegooficial",
       time: "2 d",
       unread: false,
       locked: false,
@@ -158,7 +158,7 @@ export default function InstagramMessages({ onBack, username, profilePicUrl, pro
     {
       id: 7,
       username: "ron*****",
-      message: "Enviado sábado",
+      message: "Sent Saturday",
       time: "2 d",
       unread: false,
       locked: false,
@@ -167,7 +167,7 @@ export default function InstagramMessages({ onBack, username, profilePicUrl, pro
     {
       id: 8,
       username: "alex*****",
-      message: "Enviou uma mensagem de voz",
+      message: "Sent a voice message",
       time: "2 d",
       unread: false,
       locked: false,
@@ -176,7 +176,7 @@ export default function InstagramMessages({ onBack, username, profilePicUrl, pro
     {
       id: 9,
       username: "abb*****",
-      message: "Enviou uma mensagem de voz",
+      message: "Sent a voice message",
       time: "2 d",
       unread: false,
       locked: true,
@@ -185,7 +185,7 @@ export default function InstagramMessages({ onBack, username, profilePicUrl, pro
     {
       id: 10,
       username: "ale*****",
-      message: "kkkkkkkkk",
+      message: "hahahaha",
       time: "2 d",
       unread: false,
       locked: true,
@@ -194,7 +194,7 @@ export default function InstagramMessages({ onBack, username, profilePicUrl, pro
     {
       id: 11,
       username: "ana*****",
-      message: "Curtiu sua mensagem",
+      message: "Liked your message",
       time: "2 d",
       unread: false,
       locked: true,
@@ -244,16 +244,16 @@ export default function InstagramMessages({ onBack, username, profilePicUrl, pro
           <div className="bg-gradient-to-b from-[#4a3028] to-[#3d2520] rounded-3xl p-6 shadow-2xl border border-[#5a4038]">
             <div className="flex items-center justify-center gap-2 mb-4">
               <AlertTriangle className="w-5 h-5 text-[#d4a574]" />
-              <h3 className="text-[#e8d5c4] font-semibold text-lg">Ação bloqueada</h3>
+              <h3 className="text-[#e8d5c4] font-semibold text-lg">Action blocked</h3>
             </div>
             <p className="text-[#c4a88c] text-center text-sm mb-6">
-              Seja um membro VIP do INSTACHECK.AI para desbloquear essa conversa
+              Become a VIP member of INSTACHECK.AI to unlock this conversation
             </p>
             <button
               onClick={handleOpenVipPage}
               className="w-full bg-[#6b4a3a] hover:bg-[#7d5a48] text-[#e8d5c4] font-semibold py-3.5 rounded-xl transition-colors"
             >
-              Adquirir Acesso VIP
+              Get VIP Access
             </button>
           </div>
         </div>
@@ -281,7 +281,7 @@ export default function InstagramMessages({ onBack, username, profilePicUrl, pro
           <div className="w-5 h-5 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center flex-shrink-0">
             <div className="w-3 h-3 rounded-full border-2 border-white"></div>
           </div>
-          <span className="text-gray-400 text-sm">Interaja com a Meta AI ou pesquise</span>
+          <span className="text-gray-400 text-sm">Interact with Meta AI or search</span>
         </div>
       </div>
 
@@ -339,8 +339,8 @@ export default function InstagramMessages({ onBack, username, profilePicUrl, pro
       </div>
 
       <div className="px-4 py-3 flex items-center justify-between">
-        <h2 className="text-white font-bold text-base">Mensagens</h2>
-        <span className="text-blue-500 text-sm font-semibold">Pedidos (4)</span>
+        <h2 className="text-white font-bold text-base">Messages</h2>
+        <span className="text-blue-500 text-sm font-semibold">Requests (4)</span>
       </div>
 
       <div className="divide-y divide-gray-800">
@@ -404,19 +404,19 @@ export default function InstagramMessages({ onBack, username, profilePicUrl, pro
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-white font-bold text-xs flex items-center gap-1.5">
-                Prévia disponível por {formatTime(timeRemaining)}
+                Preview available for {formatTime(timeRemaining)}
                 <span className="inline-block w-2 h-2 rounded-full bg-white/40 animate-pulse"></span>
               </p>
               <p className="text-purple-100 text-[10px] leading-tight mt-0.5">
-                Você ganhou 10 minutos para testar gratuitamente nossa ferramenta, mas para liberar todas as
-                funcionalidades e ter acesso permanente é necessário ser um membro VIP.
+                You got 10 minutes to test our tool for free, but to unlock all features and have permanent access you
+                need to be a VIP member.
               </p>
             </div>
             <button
               onClick={handleOpenVipPage}
               className="bg-white text-purple-600 font-bold px-4 py-2 rounded-full text-xs whitespace-nowrap hover:bg-purple-50 transition-colors flex-shrink-0 shadow-lg"
             >
-              Tornar-se VIP
+              Become VIP
             </button>
           </div>
         </div>
